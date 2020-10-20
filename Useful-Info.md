@@ -4,7 +4,7 @@ This page is to track any useful bits and pieces discovered.
 
 ## Discord chat
 
-> **gamemasterplcToday at 19:16**
+> **gamemasterplc Today at 19:16**
 >
 > the compressed code is split into 4096 byte chunks
 >
@@ -146,3 +146,25 @@ This page is to track any useful bits and pieces discovered.
 0x8002c920,__libm_qnan_f
 ```
 via [Encryption64](http://en64.shoutwiki.com/wiki/Conker%27s_Bad_Fur_Day)
+
+## memory ranges
+
+```
+/* 80000000 RDRAM */
+/* A3F00000 RDRAM Registers */
+/* A4000000 SP DMEM */
+/* A4040000 SP Registers */
+/* A4080000 SP PC Register */
+/* A4100000 DP Control Registers */
+/* A4300000 MI Registers */
+/* A4400000 VI Registers */
+/* A4500000 AI Registers */
+/* A4600000 PI Registers */
+/* A4700000 RI Registers */
+/* A4800000 SI Registers */
+/* A5000000 DD Registers */
+/* A8000000 Cartridge Save Data */
+/* B8000000 Cartridge ROM */
+/* BFC00000 PIF ROM */
+/* BFC007C0 PIF RAM */
+```
