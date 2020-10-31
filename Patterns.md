@@ -21,3 +21,47 @@ becomes
 ```c
 func_8001C770(&arg0->unk10);
 ```
+
+**Padded stacks**
+
+```c
+    u32 pad0;
+    u8  pad1;
+    u8  sp22;
+    s8  sp21;
+    s8  sp20;
+    s32 sp1C;
+    u16 pad2;
+    s16 sp18;
+
+    sp18 = 2;
+    sp1C = 0;
+    sp20 = arg1 | 0xB0;
+    sp21 = 0xA;
+    sp22 = arg2;
+```
+becomes (be aware of reversed ordering!)
+```c
+typedef struct {
+    s16 unk0;
+    u16 unk2;
+    s32 unk4;
+    u8  unk8;
+    u8  unk9;
+    u8  unkA;
+    u8  unkB;
+    u32 unkC;
+} struct33;
+
+..
+
+    struct33 tmp;
+
+    tmp.unk0 = 2;
+    tmp.unk4 = 0;
+    tmp.unk8 = arg1 | 0xB0;
+    tmp.unk9 = 0xA;
+    tmp.unkA = arg2;
+
+..
+```
