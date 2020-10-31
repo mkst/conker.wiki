@@ -11,3 +11,13 @@
 ```
 
 This occurs when there is an `if(0) {}` statement with `-g`.
+
+**'arg0 + 0x10' when arg0 is a struct**
+
+```c
+func_8001C770(arg0 + 0x10);
+```
+becomes
+```c
+func_8001C770(&arg0->unk10);
+```
