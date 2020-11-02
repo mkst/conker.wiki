@@ -65,3 +65,17 @@ typedef struct {
 
 ..
 ```
+
+**missing arg0**
+
+```c
+void func_80009600(? arg1) {
+    func_85161334(0xFF, 1);
+}
+```
+becomes
+```c
+void func_80009600(s32 arg0, s32 arg1) {
+    func_85161334(arg0, 0xFF, 1);
+}
+```
