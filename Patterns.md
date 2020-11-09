@@ -90,3 +90,54 @@ becomes
 ```c
     temp_a0 = D_80091C04[D_800BE9F0]
 ```
+
+### crazy unrolling
+```c
+s32 func_85004E00(void) {
+    void *temp_v1;
+    void *phi_v1;
+
+    *(void *)0x800C6660 = 0;
+    *(void *)0x800C6664 = 0;
+    *(void *)0x800C6668 = 0;
+    *(void *)0x800C666F = (u8)0;
+    phi_v1 = (void *)0x800C6670;
+loop_1:
+    temp_v1 = phi_v1 + 0x40;
+    temp_v1->unk-30 = 0;
+    temp_v1->unk-2C = 0;
+    temp_v1->unk-28 = 0;
+    temp_v1->unk-21 = (u8)0;
+    temp_v1->unk-20 = 0;
+    temp_v1->unk-1C = 0;
+    temp_v1->unk-18 = 0;
+    temp_v1->unk-11 = (u8)0;
+    temp_v1->unk-10 = 0;
+    temp_v1->unk-C = 0;
+    temp_v1->unk-8 = 0;
+    temp_v1->unk-1 = (u8)0;
+    temp_v1->unk-40 = 0;
+    temp_v1->unk-3C = 0;
+    temp_v1->unk-38 = 0;
+    temp_v1->unk-31 = (u8)0;
+    phi_v1 = temp_v1;
+    if (temp_v1 != 0x800C67F0) {
+        goto loop_1;
+    }
+    return 0x800C67F0;
+}
+```
+becomes
+```
+void func_85004E00(void) {
+    u32 i;
+
+    for (i = 0; i < 25; i++)
+    {
+        D_800C6660[i].unk0 = 0;
+        D_800C6660[i].unk4 = 0;
+        D_800C6660[i].unk8 = 0;
+        D_800C6660[i].unkF = 0;
+    }
+}
+```
