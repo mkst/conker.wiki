@@ -1,5 +1,4 @@
-**b/nop**
-
+### b/nop
 ```
 348:    bne     t8,at,380 ~>                      i 348:    bne     t8,at,378 ~>
 34c:    nop                                         34c:    nop
@@ -12,7 +11,7 @@
 
 This occurs when there is an `if(0) {}` statement with `-g`.
 
-**'arg0 + 0x10' when arg0 is a struct**
+### 'arg0 + 0x10' when arg0 is a struct
 
 ```c
 func_8001C770(arg0 + 0x10);
@@ -22,8 +21,8 @@ becomes
 func_8001C770(&arg0->unk10);
 ```
 
-**Padded stacks**
 
+### padded stacks
 ```c
     u32 pad0;
     u8  pad1;
@@ -66,7 +65,8 @@ typedef struct {
 ..
 ```
 
-**missing arg0**
+
+### missing arg0
 
 ```c
 void func_80009600(? arg1) {
@@ -78,4 +78,15 @@ becomes
 void func_80009600(s32 arg0, s32 arg1) {
     func_85161334(arg0, 0xFF, 1);
 }
+```
+
+
+### crazy struct offset
+
+```c
+    temp_a0 = ((D_800BE9F0 * 4) + 0x80090000)->unk1C04;
+```
+becomes
+```c
+    temp_a0 = D_80091C04[D_800BE9F0]
 ```
