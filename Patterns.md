@@ -1,4 +1,4 @@
-### b/nop
+### extra b/nop
 ```
 348:    bne     t8,at,380 ~>                      i 348:    bne     t8,at,378 ~>
 34c:    nop                                         34c:    nop
@@ -20,7 +20,6 @@ becomes
 ```c
 func_8001C770(&arg0->unk10);
 ```
-
 
 ### padded stacks
 ```c
@@ -52,8 +51,8 @@ typedef struct {
     u32 unkC;
 } struct33;
 
-..
-
+// <snip>
+void func() {
     struct33 tmp;
 
     tmp.unk0 = 2;
@@ -62,7 +61,7 @@ typedef struct {
     tmp.unk9 = 0xA;
     tmp.unkA = arg2;
 
-..
+// <snip>
 ```
 
 
@@ -139,5 +138,41 @@ void func_85004E00(void) {
         D_800C6660[i].unk8 = 0;
         D_800C6660[i].unkF = 0;
     }
+}
+```
+
+### loops are bastards (1)
+
+```c
+s32 func_86001B00(void *arg0) {
+    s32 temp_v1;
+    void *phi_v0;
+    s32 phi_v1;
+    s32 phi_v1_2;
+
+    phi_v0 = arg0;
+    phi_v1 = 0;
+    phi_v1_2 = 0;
+    if (*arg0 != 0) {
+loop_1:
+        temp_v1 = phi_v1_2 + 1;
+        phi_v0 = phi_v0 + 1;
+        phi_v1 = temp_v1;
+        phi_v1_2 = temp_v1;
+        if (phi_v0->unk1 != 0) {
+            goto loop_1;
+        }
+    }
+    return phi_v1;
+}
+```
+becomes
+```c
+u32 func_86001B00(u8 *arg0) {
+    u32 i = 0;
+    while (arg0[i]) {
+        i++;
+    };
+    return i;
 }
 ```
