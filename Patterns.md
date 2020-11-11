@@ -176,3 +176,45 @@ u32 func_86001B00(u8 *arg0) {
     return i;
 }
 ```
+### loops are bastards (2)
+```c
+void *func_86001AD0(void *arg0, void *arg1, s32 arg2) {
+    s32 temp_a2;
+    void *temp_v0;
+    void *phi_v1;
+    void *phi_v0;
+    s32 phi_a2;
+
+    phi_v1 = arg1;
+    phi_v0 = arg0;
+    phi_a2 = arg2;
+    if (arg2 != 0) {
+loop_1:
+        temp_a2 = phi_a2 - 1;
+        temp_v0 = phi_v0 + 1;
+        temp_v0->unk-1 = (u8) *phi_v1;
+        phi_v1 = phi_v1 + 1;
+        phi_v0 = temp_v0;
+        phi_a2 = temp_a2;
+        if (temp_a2 != 0) {
+            goto loop_1;
+        }
+    }
+    return arg0;
+}
+```
+becomes
+```c
+u8* func_86001AD0(u8 *arg0, u8 *arg1, u32 arg2) {
+    u8 *tmp0 = arg0;
+    u8 *tmp1 = arg1;
+
+    while (arg2 > 0)
+    {
+        *tmp0++ = *tmp1++;
+        arg2 -= 1;
+    }
+
+    return arg0;
+}
+```
