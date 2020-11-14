@@ -81,31 +81,71 @@ Contains 3169 files.
 After the 7 compressed chunks is an offsets table that gives the starts of 20 (0x00 thru 0x1C) additional compressed sections. Each of these compressed sections contains a header with the offsets of the compressed sections within it.
 
 ### assets00
+
 ### assets01
+
 ### assets02
+
 ### assets03
+
 ### assets04
+
 ### assets05
+
 ### assets06
+
 ### assets07
+
 ### assets08
+
 ### assets09
+
 ### assets0A
+
 ### assets0B
+
 ### assets0C
+
 ### assets0D
+
 ### assets0E
+
 ### assets0F
+
 ### assets10
+
 ### assets11
+
 ### assets12
+
 ### assets13
+
 ### assets14
+
 ### assets15
+
 ### assets16
+These are all the mp3s used in the game; sound effects and speech
+
 ### assets17
+This is all the music used in the game (m64/midi? TBD)
+
 ### assets18
+
 ### assets19
+
 ### assets1A
+
 ### assets1B
+
 ### assets1C
+
+Contains a bunch of text including:
+ - Level names
+ - Cheat codes (and swear words)
+ - Credits
+
+```sh
+mkdir -p text/
+python3 tools/extract_compressed.py config/assets1C.yaml rzip/assets1C/0000.bin text/
+```
