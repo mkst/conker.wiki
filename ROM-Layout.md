@@ -94,6 +94,13 @@ After the 7 compressed chunks is an offsets table that gives the starts of 20 (0
 
 ### assets06
 
+Contains dialogue text
+
+```sh
+mkdir -p text
+python3 tools/extract_compressed.py config/assets06.yaml rzip/assets06/assets06.bin text/
+```
+
 ### assets07
 
 ### assets08
@@ -147,5 +154,5 @@ Contains a bunch of text including:
 
 ```sh
 mkdir -p text/
-python3 tools/extract_compressed.py config/assets1C.yaml rzip/assets1C/0000.bin text/
+python3 tools/extract_compressed.py config/assets1C.yaml rzip/assets1C/assets1C.bin text/
 ```
