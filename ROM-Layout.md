@@ -2,7 +2,7 @@ As with every page in the wiki, this is a work-in-progress and will be updated a
 
 # Header
 
-The header is pretty straightforward. The one thing of interest is the suggestion that this uses libultra 2.0G (0x14 => 20, 0x47-> "G").
+The header is pretty straightforward. The one thing of interest is the suggestion that this uses `libultra 2.0G` (Revision: 0x14 => 20, 0x47-> "G").
 ```s
 .section .header, "a"
 
@@ -23,13 +23,13 @@ The header is pretty straightforward. The one thing of interest is the suggestio
 ```
 # Boot
 
-TBD
+TBD; has not yet been looked at.
 
 # Code
 
 Three sections of code have been discovered so far:
  - 0x00001000 to 0x000290D0; appears to be initialisation code and libultra
- - 0x00042C50 to 0x00186b50; "chunk0", compressed with gzip, appears to be the game code
+ - 0x00042C50 to 0x00186b50; aka "chunk0", compressed with gzip, appears to be the game code
  - 0x0019EA88 to 0x001A2190; tbd but includes some libultra code
 
 ## 0x8000000
@@ -50,21 +50,35 @@ These sections can be decompressed with the `extract_compressed.py` script and c
 
 ### compressed00
 
+Contains 1011 files.
+
 ### compressed01
+
+Contains 2 files.
 
 ### compressed02
 
+Contains 436 files.
+
 ### compressed03
+
+Contains 255 files.
 
 ### compressed04
 
+Contains 933 files.
+
 ### compressed05
+
+Contains 1945 files.
 
 ### compressed06
 
+Contains 3169 files.
+
 ## assetsXX
 
-After the 7 compressed chunks is an offsets table that gives the starts of 20 additional compressed sections. Each of these compressed sections contains a header describing the offsets of the compressed sections within it.
+After the 7 compressed chunks is an offsets table that gives the starts of 20 (0x00 thru 0x1C) additional compressed sections. Each of these compressed sections contains a header with the offsets of the compressed sections within it.
 
 ### assets00
 ### assets01
@@ -76,8 +90,22 @@ After the 7 compressed chunks is an offsets table that gives the starts of 20 ad
 ### assets07
 ### assets08
 ### assets09
+### assets0A
+### assets0B
+### assets0C
+### assets0D
+### assets0E
+### assets0F
 ### assets10
-### assets10
-### assets10
-### assets10
-### assets10
+### assets11
+### assets12
+### assets13
+### assets14
+### assets15
+### assets16
+### assets17
+### assets18
+### assets19
+### assets1A
+### assets1B
+### assets1C
