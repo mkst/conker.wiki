@@ -10,26 +10,63 @@ git init
 
 # n64splat
 
-```
+Download:
+```sh
 mkdir tools
 git submodule add https://github.com/ethteck/n64splat tools/n64splat
-
+```
+Create dummy Makefile
+```
 cp tools/n64splat/makefile_template.txt Makefile
+```
+Install pre-requisites (note: needs Python 3.7+)
 
+```sh
 sudo apt-get install python3-pip
-pip3 install capstone pycparser
-
+pip3 install capstone pycparser #
+```
+Create example config
+```
 python3 tools/n64splat/create_config.py baserom.us.z64
 ```
 
-edit the file
-
-Add option:
+Edit the file, add option:
 
 ```yaml
 options:
   - "find-file-boundaries"
 ```
+
+**Example start of n64splat yaml:**
+
+```yaml
+name: "Conker's Bad Fur Day (US)"
+basename: conker
+options:
+  compiler: IDO
+  cpp_args:
+  - "-Iinclude"
+  - "-Iinclude/2.0L"
+  - "-D_LANGUAGE_C"
+  extensions: "custom/n64splat"
+  modes:
+  - all
+segments:
+  - name:  header
+    type:  header
+    start: 0x00000000
+  - name:  boot
+    type:  bin
+    start: 0x00000040
+  - type:  code
+    start: 0x00001000
+    vram:  0x80001000
+    files:
+    - [0x1000, "asm"]
+  - [0x20000, "bin"] ### just try to analyse a small chunk to begin with - until you determine where the code ends
+  - [0x04000000]
+```
+
 
 ## get vram offset
 
@@ -48,8 +85,10 @@ python3 tools/n64splat/split.py baserom.us.z64 configs/conker.us.yaml .
 
 # Tools
 
-Ido 5.3 Compiler
-Ido 7.1 Compiler https://github.com/n64decomp/oot/releases/download/0.1/ido7.1_compiler.zip
+Take the following from an existing project; recomp builds are recommended over the original IDO versions:
+
+- IDO 5.3 Compiler
+- IDO 7.1 Compiler
 
 # Makefile
 
@@ -58,7 +97,7 @@ Add `-I include` to `AS_FLAGS` and take `include/macros.inc` from sm64 decomp co
 
 # First function
 
-Pick a small asm, paste into https://simonsoftware.se/other/mips_to_c.py
+Pick a small asm, paste into [https://simonsoftware.se/other/mips_to_c.py](mips_to_c).
 
 Add file as `src/func_name.c` and edit configuration, e.g.
 
