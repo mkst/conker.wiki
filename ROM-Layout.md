@@ -156,3 +156,42 @@ Contains a bunch of text including:
 mkdir -p text/
 python3 tools/extract_compressed.py config/assets1C.yaml rzip/assets1C/assets1C.bin text/
 ```
+
+#### Cheats
+```q
+q)flip 34 cut (19*34)#1548 _ first read0 `:c:/tmp/00000020.bin
+"VM INFO            "
+"CHOCOLATESTARFISH  "
+"BEELZEBUBSBUM      "
+"SPUNKJOCKEY        "
+"EASTEREGGSRUS      "
+"WELLYTOP           "
+"CHINDITVICTORY     "
+"EATBOX             "
+"BEEFCURTAINS       "
+"BOVRILBULLETHOLE   "
+"DRACULASTEABAGS    "
+"DUTCHOVENS         "
+"SPANIELSEARS       "
+"XFYHIJERPWAL IELWZS"
+"MONKEYSCHIN        "
+"WELDERSBENCH       "
+"RUSTYSHERIFFSBADGE "
+"BILLYMILLROUNDABOUT"
+"SKIP CUTSCENES     "
+"SPEEDY MOVE        "
+"ALL GOOD CHEATS    "
+"INFO               "
+"EASY               "
+"VERYEASY           "
+"ANCHOVYBAY         "
+"PRINCEALBERT       "
+"CLAMPIRATE         "
+"*HEAT TWENTY SIGHT "
+"*HEAT TWENTY EINE  "
+"*HEAT THIRTY N     "
+"*HEAT THIRTY ONE   "
+"*HEAT THIRTY TWO   "
+"\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000"
+"\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000\000"
+```
