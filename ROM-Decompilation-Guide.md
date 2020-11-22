@@ -1,14 +1,86 @@
-This page contains the notes I've been making during the start of decompiling CBFD.
+# Introduction
 
-# start
+An N64 ROM is a chunk of data containing everything that makes up the particular game. 
 
+There are two high-level categories, **code** and **assets**:
+
+ - **code**; logic that is executed by the various N64 processors ('os' code (libultra), μcode as well as game logic)
+ - **assets**; everything else that makes up the game:
+   - models
+   - levels
+   - textures
+   - display lists
+   - music
+   - sound effects
+   - cutscenes
+   - more!
+
+As part of the decompilation process, the various sections of the ROM that contain these different formats needs to be identified and likely handled differently.
+
+Decompilation projects may have different goals from trying to understand a little more about the ROM, to having the complete source code, assets and all.
+
+## Code
+
+The "code" section is made up of MIPS machine code - i.e. the result of taking some source code and compiling it for the N64's CPU. The process for turning this machine code usually has two steps:
+
+1. Converting the machine code into more human-readable assembly language
+2. Taking this assembly and writing C code that, when compiled, matches the assembly 1:1.
+
+Converting the machine code into assembly is straightforward using tools like n64splat, you simply tell it the start and end of each code section and it does the rest.
+
+Re-writing the assembly in (matching) C is a **significantly** more difficult and time-consuming process.
+
+At a high level the following need to be determined in order to get code that matches (even if the C is perfect!):
+
+1. Compiler used (IDO? gcc? other?)
+2. Version of compiler user (IDO 5.3? 7.1? etc)
+3. Compiler optimisations used (`-O2`? `-O3`? `-g`?); can differ on a per-file basis
+4. Compiler flags used (mips version 1, 2 or 3? loop unrolling?)
+
+
+## Assets
+
+There are many different formats used in N64 games. Some of them are well documented (e.g. Super Mario 64), some of them are not.
+
+### Compression
+
+There are a number of compression types used to reduce the overall ROM size (a smaller cartridge is cheaper), and there are open sourced libraries available to both compress and decompress them.
+
+ - [LZ77](https://en.wikipedia.org/wiki/LZ77_and_LZ78) variants
+ - [DEFLATE](https://en.wikipedia.org/wiki/DEFLATE) variants
+
+### Textures
+
+The following is a non-exhaustive list of texture formats:
+ - RGB(A) variants:
+   - RGBA32 - 8 bits for Red, Green, Blue and Alpha; 4 bytes total
+   - RGBA16 - 5 bits for Red, Green and Blue, 1 bit for Alpha; 2 bytes total
+   - RGB656 -
+   - RGB5A3 -
+ - CI*; palette based
+ - I(A)*; intensity
+
+### Models
+
+### Levels
+
+### Music
+
+M64/Midi
+
+### Sound Effects
+
+
+# Overview of steps taken for Conker
+
+## init
 ```
 mkdir ~/conker
 cd ~/conker
 git init
 ```
 
-# n64splat
+## Using n64splat
 
 Download:
 ```sh
@@ -83,19 +155,19 @@ RAM entry point: 0x80001000
 
 python3 tools/n64splat/split.py baserom.us.z64 configs/conker.us.yaml .
 
-# Tools
+## Tools
 
 Take the following from an existing project; recomp builds are recommended over the original IDO versions:
 
 - IDO 5.3 Compiler
 - IDO 7.1 Compiler
 
-# Makefile
+## Makefile
 
 Add `-I include` to `AS_FLAGS` and take `include/macros.inc` from sm64 decomp copy in as `macro.inc`
 
 
-# First function
+## First function
 
 Pick a small asm, paste into [https://simonsoftware.se/other/mips_to_c.py](mips_to_c).
 
@@ -160,8 +232,8 @@ So solve we need to add padding to the stack. This is trial-and-error. Eventuall
 build/conker.us.z64: OK
 ```
 
-# Finding other code sections
+## Finding other code sections
 
-# Finding MP3s
+## Finding MP3s
 
-# Finding compressed sections
+## Finding compressed sections
