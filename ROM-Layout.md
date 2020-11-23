@@ -135,7 +135,16 @@ python3 tools/extract_compressed.py config/assets06.yaml rzip/assets06/assets06.
 These are all the mp3s used in the game; sound effects and speech
 
 ### assets17
-This is all the music used in the game (m64/midi? TBD)
+
+This is all the music used in the game:
+
+ - 0000; gzip'd data, TBD
+ - 0001; 420KB;
+ - 0002; 21MB; Sound bank in [DLS](https://en.wikipedia.org/wiki/DLS_format) format (use [Vienna](http://www.synthfont.com/Downloads.html) to convert to .sf2
+ - 0003; 2800KB; Contain offsets table then all 148 (midi?) files, 
+ - 0004; 140 bytes; appears to contain offsets into 0006?
+ - 0005; TBD
+ - 0006; TBD
 
 ### assets18
 
