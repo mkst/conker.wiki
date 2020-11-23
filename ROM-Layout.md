@@ -140,7 +140,7 @@ This is all the music used in the game:
 
  - 0000; gzip'd data; TBD
  - 0001; 420KB; TBD
- - 0002; 21MB; Sound bank in [DLS](https://en.wikipedia.org/wiki/DLS_format) format (use [Vienna](http://www.synthfont.com/Downloads.html) to convert to .sf2
+ - 0002; 21MB; Sound bank. Extract via N64 Midi Tool to [DLS](https://en.wikipedia.org/wiki/DLS_format) format (use [Vienna](http://www.synthfont.com/Downloads.html) to convert to .sf2).
  - 0003; 2800KB; Contain offsets table then all 148 (M64?) files, 
  - 0004; 140 bytes; appears to contain offsets into 0006?
  - 0005; TBD
