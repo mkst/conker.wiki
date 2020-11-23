@@ -138,10 +138,10 @@ These are all the mp3s used in the game; sound effects and speech
 
 This is all the music used in the game:
 
- - 0000; gzip'd data, TBD
- - 0001; 420KB;
+ - 0000; gzip'd data; TBD
+ - 0001; 420KB; TBD
  - 0002; 21MB; Sound bank in [DLS](https://en.wikipedia.org/wiki/DLS_format) format (use [Vienna](http://www.synthfont.com/Downloads.html) to convert to .sf2
- - 0003; 2800KB; Contain offsets table then all 148 (midi?) files, 
+ - 0003; 2800KB; Contain offsets table then all 148 (M64?) files, 
  - 0004; 140 bytes; appears to contain offsets into 0006?
  - 0005; TBD
  - 0006; TBD
