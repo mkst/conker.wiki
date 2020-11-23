@@ -140,11 +140,29 @@ This is all the music used in the game:
 
  - 0000; gzip'd data; TBD
  - 0001; 420KB; TBD
- - 0002; 21MB; Sound bank. Extract via N64 Midi Tool to [DLS](https://en.wikipedia.org/wiki/DLS_format) format (use [Vienna](http://www.synthfont.com/Downloads.html) to convert to .sf2).
- - 0003; 2800KB; Contain offsets table then all 148 (M64?) files, 
+ - 0002; 21MB; Sound Bank. Extract from the baserom via N64 Midi Tool into [DLS](https://en.wikipedia.org/wiki/DLS_format) format. Use [Vienna](http://www.synthfont.com/Downloads.html) to convert the .dls into .sf2.
+ - 0003; 2800KB; Contain offsets table followed by all 149 (format TBD) music files, 
  - 0004; 140 bytes; appears to contain offsets into 0006?
  - 0005; TBD
  - 0006; TBD
+
+#### assets17/0003 breakdown
+
+```
+00000000: 5331 0095 0000 04ac 0000 0061 0000 0510  S1.........a....
+00000010: 0000 76fe 0000 7c10 0000 07b2 0000 83c4  ..v...|.........
+00000020: 0000 0870 0000 8c34 0000 20ea 0000 ad20  ...p...4.. .... 
+00000030: 0000 0b5f 0000 b880 0000 10ca 0000 c94c  ..._...........L
+00000040: 0000 0700 0000 d04c 0000 0075 0000 d0c4  .......L...u....
+```
+
+- `0x5331` - 21297; magic?
+- `0x0095` - 149; number of offsets
+- `0x000004ac - 1196; offset 1
+- `0x00000061 - 97; length 1
+- `0x00000510 - 1296; offset 2
+- `0x000076fe - 30462; length 2
+- .. etc
 
 ### assets18
 
