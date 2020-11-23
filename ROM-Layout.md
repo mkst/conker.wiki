@@ -34,9 +34,15 @@ Three sections of code have been discovered so far:
 
 ## 0x8000000
 
+The first section of the game is TLB'd to 0x80000000. Functions are referenced against 0x1000000 address range; this needs to be figured out.
+
 ## 0x8500000
 
+The compressed section, "chunk0" is TLB'd to 0x85000000
+
 ## 0x8600000
+
+The third (and final?) section is TLB'd to 0x86000000
 
 # Assets
 
@@ -132,7 +138,7 @@ python3 tools/extract_compressed.py config/assets06.yaml rzip/assets06/assets06.
 ### assets15
 
 ### assets16
-These are all the mp3s used in the game; sound effects and speech
+These are all the MP3s used in the game; sound effects and speech
 
 ### assets17
 
@@ -146,6 +152,30 @@ This is all the music used in the game:
  - 0005; TBD
  - 0006; TBD
 
+#### assets17/0001 investigation
+
+```
+$ xxd 0000.bin | head
+00000000: 4231 0001 0000 0008 00aa 0000 0000 5622  B1............V"
+00000010: 0000 0000 0000 02bc 006c b91f 006d 9f05  .........l...m..
+00000020: 006d bc13 006e 4013 006e c413 006f 4807  .m...n@..n...oH.
+00000030: 006f 6b07 006f 8e0b 006f d105 006f ee0b  .ok..o...o...o..
+00000040: 0070 318f 0074 9c07 0074 bf35 0076 4f23  .p1..t...t.5.vO#
+00000050: 0077 5a27 0078 8007 0078 a30d 0079 020b  .wZ'.x...x...y..
+00000060: 0079 4507 0079 6807 0079 8b07 0079 ae07  .yE..yh..y...y..
+00000070: 0079 d183 007d d107 007d f407 007e 1705  .y...}...}...~..
+00000080: 007e 3405 007e 515b 0081 1707 0081 3a07  .~4..~Q[......:.
+00000090: 0081 5d1f 0082 431f 0083 2907 0083 4c07  ..]...C...)...L.
+```
+`0x4231` is referenced in `func_80012934`. The surrounding functions have matching C code so ought to be able to figure this out.
+
+**NOTE:** `0x5622` is `22050`, fairly common sample rate and is used for some of the MP3s.
+
+```
+$ $ file assets16/0000
+assets16/0000: MPEG ADTS, layer III, v2,  24 kbps, 22.05 kHz, Monaural
+```
+
 #### assets17/0003 breakdown
 
 ```
@@ -158,10 +188,10 @@ This is all the music used in the game:
 
 - `0x5331` - 21297; magic?
 - `0x0095` - 149; number of offsets
-- `0x000004ac - 1196; offset 1
-- `0x00000061 - 97; length 1
-- `0x00000510 - 1296; offset 2
-- `0x000076fe - 30462; length 2
+- `0x000004ac` - 1196; offset 1
+- `0x00000061` - 97; length 1
+- `0x00000510` - 1296; offset 2
+- `0x000076fe` - 30462; length 2
 - .. etc
 
 ### assets18
