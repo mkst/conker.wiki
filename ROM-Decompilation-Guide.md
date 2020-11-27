@@ -26,7 +26,7 @@ The "code" section is made up of MIPS machine code - i.e. the result of taking s
 1. Converting the machine code into more human-readable assembly language
 2. Taking this assembly and writing C code that, when compiled, matches the assembly 1:1.
 
-Converting the machine code into assembly is straightforward using tools like n64splat, you simply tell it the start and end of each code section and it does the rest.
+Converting the machine code into assembly is straightforward using tools like [n64splat](https://github.com/ethteck/n64splat), you simply tell it the start and end of each code section and it does the rest.
 
 Re-writing the assembly in (matching) C is a **significantly** more difficult and time-consuming process.
 
@@ -37,6 +37,14 @@ At a high level the following need to be determined in order to get code that ma
 3. Compiler optimisations used (`-O2`? `-O3`? `-g`?); can differ on a per-file basis
 4. Compiler flags used (mips version 1, 2 or 3? loop unrolling?)
 
+### Variables
+
+The code section of the ROM includes two types of variable data:
+
+- [bss](https://en.wikipedia.org/wiki/.bss); variables used during the running of the game will be assigned a temporary (empty) area at compile time.
+- (ro)[data](https://en.wikipedia.org/wiki/Data_segment); constant variables, i.e. setting a variable `const f32 PI = 3.14159265;` will create a 4 byte section hardcoded with the value `0x40490FDB`.
+
+As you start to decompile functions you will start to build a list of `unknown_syms` and all variables will simply be `extern`'d; as the project matures you will be determine where variables are assigned.
 
 ## Assets
 
@@ -71,7 +79,66 @@ M64/Midi
 ### Sound Effects
 
 
-# Overview of steps taken for Conker
+# Tooling
+
+This section describes the tooling used within the Conker project.
+
+## n64splat
+
+At a high level, n64splat splits up an input file into smaller segments based on a configuration file you feed to it. Out of the box a few types are supported, and n64splat is extendible so you can define new types with custom behaviours to meet your needs.
+
+### Sample n64splat configuration file
+
+```yaml
+basename: conker
+options:
+  compiler: IDO
+  cpp_args:
+  - "-Iinclude"
+  - "-Iinclude/2.0L"
+  - "-D_LANGUAGE_C"
+  modes:
+  - all
+segments:
+  - name:  header
+    type:  header
+    start: 0x00000000
+  - name:  boot
+    type:  bin
+    start: 0x00000040
+  - type:  code
+    start: 0x00001000
+    vram:  0x80001000
+    files:
+    - [0x1000, "asm"]
+  - [0x20000, "bin"] ### just try to analyse a small chunk to begin with - until you determine where the code ends
+  - [0x04000000]
+```
+
+## mips to c
+
+The brains behind the scenes. Takes a file in assembly and translates it into C. Depending on the function and compiler options used, the accuracy of the output can differ significantly.
+
+```sh
+python3 tools/mips_to_c/mips_to_c.py asm/1234.s
+```
+
+## asm-differ
+
+[asm-differ](https://github.com/simonlindholm/asm-differ) is a very useful tool that compares the assembly output of your function to the original. Using `-mwo` flags allows passing a function name and for the file to be automagically recompiled when you save it.
+
+```sh
+python3 tools/asm-differ/diff.py -mwo func_00001234
+```
+
+## asm-processor
+
+As your project progresses you will want find that you are able to generate matching decompilations for certain files in a given file, but not all (yet!). [asm-processor](https://github.com/simonlindholm/asm-processor) allows you to include assembly files one-by-one, so you can work on each function individually until you have successfully decompiled the entire file.
+
+
+# Notes from Conker Decompilation
+
+This section is very bare and basic, I made a few notes, they are pasted verbatim below. I will update this page to flesh it out.
 
 ## init
 ```
@@ -109,35 +176,6 @@ options:
   - "find-file-boundaries"
 ```
 
-**Example start of n64splat yaml:**
-
-```yaml
-name: "Conker's Bad Fur Day (US)"
-basename: conker
-options:
-  compiler: IDO
-  cpp_args:
-  - "-Iinclude"
-  - "-Iinclude/2.0L"
-  - "-D_LANGUAGE_C"
-  extensions: "custom/n64splat"
-  modes:
-  - all
-segments:
-  - name:  header
-    type:  header
-    start: 0x00000000
-  - name:  boot
-    type:  bin
-    start: 0x00000040
-  - type:  code
-    start: 0x00001000
-    vram:  0x80001000
-    files:
-    - [0x1000, "asm"]
-  - [0x20000, "bin"] ### just try to analyse a small chunk to begin with - until you determine where the code ends
-  - [0x04000000]
-```
 
 
 ## get vram offset
