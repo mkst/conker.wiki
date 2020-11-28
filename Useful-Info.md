@@ -22,6 +22,11 @@ This page is to track any useful bits and pieces discovered.
 >
 > also there is a length of the data chunk at 0x42450
 
+
+Rodata
+
+> literal strings first, in order, then everything else (floats, doubles, jump tables) after, in order again
+
 ## gedecompress
 
 [gedecompress](https://github.com/jombo23/N64-Tools/tree/master/GEDecompressor) is a tool can extract a bunch of stuff from the rom. I've started translating the bits we need for Conker into Python. I can extract a handful of files.
