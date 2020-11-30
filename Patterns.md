@@ -218,3 +218,22 @@ u8* func_86001AD0(u8 *arg0, u8 *arg1, u32 arg2) {
     return arg0;
 }
 ```
+### loops can look worse than they are
+When the condition is checking for an address, often subtracting the start from the end and dividing by the size of the array type gets you to a more sane place:
+```c
+    phi_v1 = (void *)0x800DF7C8;
+loop_1:
+    temp_v1 = phi_v1 + 4;
+    temp_v1->unk-4 = 0;
+    phi_v1 = temp_v1;
+    if (temp_v1 != 0x800DF7D0) {
+        goto loop_1;
+    }
+```
+becomes
+```c
+    for (i = 0; i < 2; i++)
+    {
+        D_800DF7C8[i] = 0;
+    }
+```
