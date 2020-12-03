@@ -1,10 +1,56 @@
 # Overview
 
-Comparison made via binwalk, files have had padding applied to them
+File sizes differ (new vs original)
+
+```
+-rwxrwxrwx 1 mark mark 2826 Dec  3 22:45 0018.gz*   -rwxrwxrwx 1 mark mark 2828 Dec  3 22:35 0018.gz*
+-rwxrwxrwx 1 mark mark 2606 Dec  3 22:45 0063.gz*   -rwxrwxrwx 1 mark mark 2608 Dec  3 22:35 0063.gz*
+-rwxrwxrwx 1 mark mark 2778 Dec  3 22:45 0066.gz*   -rwxrwxrwx 1 mark mark 2776 Dec  3 22:35 0066.gz*
+```
+
+New file is therefore **2 bytes** shorter overall.
+
+Due to differences in the files themselves, the padding also differs on a handful of files.
+
+```sh
+$ diff chunk0/build/split/ rzip/chunk0 | grep Bin
+Binary files chunk0/build/split/0013.gz and rzip/chunk0/0013.gz differ
+Binary files chunk0/build/split/0018.gz and rzip/chunk0/0018.gz differ
+Binary files chunk0/build/split/0019.gz and rzip/chunk0/0019.gz differ
+Binary files chunk0/build/split/0023.gz and rzip/chunk0/0023.gz differ
+Binary files chunk0/build/split/0026.gz and rzip/chunk0/0026.gz differ
+Binary files chunk0/build/split/0040.gz and rzip/chunk0/0040.gz differ
+Binary files chunk0/build/split/0063.gz and rzip/chunk0/0063.gz differ
+Binary files chunk0/build/split/0066.gz and rzip/chunk0/0066.gz differ
+Binary files chunk0/build/split/0067.gz and rzip/chunk0/0067.gz differ
+Binary files chunk0/build/split/0076.gz and rzip/chunk0/0076.gz differ
+Binary files chunk0/build/split/0079.gz and rzip/chunk0/0079.gz differ
+Binary files chunk0/build/split/0168.gz and rzip/chunk0/0168.gz differ
+Binary files chunk0/build/split/0181.gz and rzip/chunk0/0181.gz differ
+Binary files chunk0/build/split/0236.gz and rzip/chunk0/0236.gz differ
+Binary files chunk0/build/split/0240.gz and rzip/chunk0/0240.gz differ
+Binary files chunk0/build/split/0255.gz and rzip/chunk0/0255.gz differ
+Binary files chunk0/build/split/0261.gz and rzip/chunk0/0261.gz differ
+Binary files chunk0/build/split/0262.gz and rzip/chunk0/0262.gz differ
+Binary files chunk0/build/split/0263.gz and rzip/chunk0/0263.gz differ
+Binary files chunk0/build/split/0265.gz and rzip/chunk0/0265.gz differ
+Binary files chunk0/build/split/0267.gz and rzip/chunk0/0267.gz differ
+Binary files chunk0/build/split/0354.gz and rzip/chunk0/0354.gz differ
+Binary files chunk0/build/split/0358.gz and rzip/chunk0/0358.gz differ
+Binary files chunk0/build/split/0363.gz and rzip/chunk0/0363.gz differ
+Binary files chunk0/build/split/0449.gz and rzip/chunk0/0449.gz differ
+Binary files chunk0/build/split/0474.gz and rzip/chunk0/0474.gz differ
+```
+
+
+# Comparison via binwalk
+
+Comparison made via binwalk, i.e.
 
 ```
 binwalk -W joined/0013.gz ../rzip/chunk0/0013.gz
 ```
+
 
 ## Binary files joined/0013.gz and ../rzip/chunk0/0013.gz differ
 
