@@ -32,17 +32,19 @@ Three sections of code have been discovered so far:
  - 0x00042C50 to 0x00186b50; aka "chunk0", compressed with gzip, appears to be the game code
  - 0x0019EA88 to 0x001A2190; tbd but includes some libultra code
 
-## 0x8000000
+## 0x1000000
 
-The first section of the game is TLB'd to 0x80000000. Functions are referenced against 0x1000000 address range; this needs to be figured out.
+The first section of the game is TLB'd to 0x10000000. 
 
-## 0x8500000
+## 0x1500000
 
-The compressed section, "chunk0" is TLB'd to 0x85000000
+The compressed section, "chunk0" is TLB'd to 0x15000000
 
-## 0x8600000
+## 0x1600000
 
-The third (and final?) section is TLB'd to 0x86000000
+The third (and final?) section is TLB'd to 0x16000000. This appears to be the debugger (as seen in older builds) as well as some duplicate libultra functions.
+
+TODO: investigate ECTS/debug build to see whether we can easily re-enable debugger for retail ROM.
 
 # Assets
 
@@ -168,6 +170,8 @@ $ xxd 0000.bin | head
 00000090: 0081 5d1f 0082 431f 0083 2907 0083 4c07  ..]...C...)...L.
 ```
 `0x4231` is referenced in `func_80012934`. The surrounding functions have matching C code so ought to be able to figure this out.
+
+`0x4231` is the `AL_BANK_VERSION` per `libaudio.h`, hopefully not a coincidence!
 
 **NOTE:** `0x5622` is `22050`, fairly common sample rate and is used for some of the MP3s.
 
