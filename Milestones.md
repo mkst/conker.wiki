@@ -6,6 +6,8 @@ Some milestones I'd like to see checked off
 - [ ] Create splat configuration for EU ROM
 - [ ] Determine libultra version (2.0G?)
 - [ ] Identify all libultra functions (i.e. symbol_addrs)
+- [ ] Determine a way to track progress!
+- [ ] Make a website to track progress
 
 # Building
 - [ ] Generate offset tables for chunk0; will allow building of a non-matching ROM that should still work correctly
