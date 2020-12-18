@@ -154,17 +154,30 @@ Level Actor Loading List
 ### assets0F
 
 Character Behavior Data
+
 ### assets10
+
+Object Movement Radius List?
 
 ### assets11
 
+Character Eyes/Misc. Data?
+
 ### assets12
+
+Playable Character Voice List Slots
 
 ### assets13
 
+Conker's Models Structure?
+
 ### assets14
 
+Story Mission Data?
+
 ### assets15
+
+Level Story/Cutscene Data?
 
 ### assets16
 These are all the MP3s used in the game; sound effects and speech
@@ -230,6 +243,8 @@ assets16/0000: MPEG ADTS, layer III, v2,  24 kbps, 22.05 kHz, Monaural
 ### assets19
 
 ### assets1A
+
+Tutorial/Manual Dialogue Text
 
 ### assets1B
 
