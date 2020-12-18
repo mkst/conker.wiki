@@ -90,19 +90,31 @@ After the 7 compressed chunks is an offsets table that gives the starts of 20 (0
 
 ### assets00
 
+2D Animated Sprites
+
 ### assets01
+
+3D Character etc. Models 
 
 ### assets02
 
+3D Character etc. Animation Skeletons 
+
 ### assets03
+
+3D Objects misc. In-game chocolate piece health model etc.
 
 ### assets04
 
+Level Map/Cutscene Assets
+
 ### assets05
+
+Level Culling Data?
 
 ### assets06
 
-Contains dialogue text
+Contains cutscenes
 
 ```sh
 mkdir -p text
@@ -113,20 +125,35 @@ python3 tools/extract_compressed.py config/assets06.yaml rzip/assets06/assets06.
 
 ### assets08
 
+Chapters Loader
+
 ### assets09
+
+Weapons, objects from idle animations, misc.
 
 ### assets0A
 
+Pause Tail Animation Related?
+
 ### assets0B
+
+Level Water and Sub-objects Positions Map Data
 
 ### assets0C
 
+Level Environmental Lighting, Interaction Objects, Cameras and Loading Zones
+
 ### assets0D
+
+Skybox Related?
 
 ### assets0E
 
+Level Actor Loading List
+
 ### assets0F
 
+Character Behavior Data
 ### assets10
 
 ### assets11
