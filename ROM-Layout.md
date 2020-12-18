@@ -222,6 +222,8 @@ assets16/0000: MPEG ADTS, layer III, v2,  24 kbps, 22.05 kHz, Monaural
 
 #### assets17/0003 breakdown
 
+Is this a `ALSeqFile` struct?
+
 ```
 00000000: 5331 0095 0000 04ac 0000 0061 0000 0510  S1.........a....
 00000010: 0000 76fe 0000 7c10 0000 07b2 0000 83c4  ..v...|.........
@@ -230,7 +232,7 @@ assets16/0000: MPEG ADTS, layer III, v2,  24 kbps, 22.05 kHz, Monaural
 00000040: 0000 0700 0000 d04c 0000 0075 0000 d0c4  .......L...u....
 ```
 
-- `0x5331` - 21297; magic?
+- `0x5331` - 'S1' - AL_SEQBANK_VERSION
 - `0x0095` - 149; number of offsets
 - `0x000004ac` - 1196; offset 1
 - `0x00000061` - 97; length 1
