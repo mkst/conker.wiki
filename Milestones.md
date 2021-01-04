@@ -9,12 +9,12 @@ Some milestones I'd like to see checked off
 - [ ] Determine a way to track progress!
 - [ ] Make a website to track progress
 - [ ] Find gzip library that can run inside Python (not [gzip](https://docs.python.org/3/library/gzip.html)/[deflate](https://pypi.org/project/deflate/)/[zlib](https://docs.python.org/3/library/zlib.html)!)
-- [ ] Determine why there is a 1-byte difference when compressing `.text` section.
+- [x] Determine why there is a 1-byte difference when compressing `.text` section.
 - [ ] Understand all fields in `game_object` struct (`struct127`)
 
 # Building
-- [ ] Generate offset tables for chunk0; will allow building of a non-matching ROM that should still work correctly
-- [ ] Combine generated offset tables, chunk0 .code, padding, chunk0 .data, padding.
+- [x] Generate offset tables for chunk0; will allow building of a non-matching ROM that should still work correctly
+- [x] Combine generated offset tables, chunk0 .code, padding, chunk0 .data, padding.
 - [ ] Link `0x10` / `0x15` / `0x16` code sections; be able to use `symbol_addrs.txt` in `0x15` and `0x16` code
 - [ ] Compile/link `mips3` (64bit?) sections
 
