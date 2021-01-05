@@ -86,6 +86,6 @@ $ xxd ../rzip/code/code.bin | tail
 
 # Lengths
 
-`us`: ``
-`eu`: `1328896`
-`debug`: `1369548`
+- `us`: ``
+- `eu`: `1328896`
+- `debug`: `1369548`
