@@ -1,7 +1,7 @@
-chunk0 padding is not all zeroes, creating this page to try to figure out if there is any logic to it.
+chunk0 `code` padding is not all zeroes for `us` and `eu` ROMS. Creating this page to try to figure out if there is any logic to it. `data` is padded with zeroes.
 
 # us
-`us` ROM copies 4 bytes from the compressed code section into padding.
+`us` ROM copies the final 4 bytes from the compressed code section into padding.
 ```
 mark@DESKTOP-AOUBO9E:~/conker/game/bin$ xxd code_padding.bin | head
 00000000: 8006 0013 0000 0000 0000 0000 0000 0000  ................
@@ -29,7 +29,7 @@ mark@DESKTOP-AOUBO9E:~/conker/game/bin$ xxd ../rzip/code/code.bin | tail
 ```
 
 # eu
-`eu` ROM copies 2 bytes from the compressed code section into padding.
+`eu` ROM copies the final 2 bytes from the compressed code section into padding.
 ```
 $ xxd code_padding.bin | head
 00000000: e737 0000 0000 0000 0000 0000 0000 0000  .7..............
@@ -55,3 +55,37 @@ $ xxd ../rzip/code/code.bin | tail
 00143c90: bed1 caa5 5336 c1fe cd5d 8ccf 493a bb7e  ....S6...]..I:.~
 00143ca0: 76f2 e737                                v..7
 ```
+
+# debug
+`debug` ROM is pure zeroes.
+```
+$ xxd code_padding.bin | head
+00000000: 0000 0000 0000 0000 0000 0000 0000 0000  ................
+00000010: 0000 0000 0000 0000 0000 0000 0000 0000  ................
+00000020: 0000 0000 0000 0000 0000 0000 0000 0000  ................
+00000030: 0000 0000 0000 0000 0000 0000 0000 0000  ................
+00000040: 0000 0000 0000 0000 0000 0000 0000 0000  ................
+00000050: 0000 0000 0000 0000 0000 0000 0000 0000  ................
+00000060: 0000 0000 0000 0000 0000 0000 0000 0000  ................
+00000070: 0000 0000 0000 0000 0000 0000 0000 0000  ................
+00000080: 0000 0000 0000 0000 0000 0000 0000 0000  ................
+00000090: 0000 0000 0000 0000 0000 0000 0000 0000  ................
+
+$ xxd ../rzip/code/code.bin | tail
+0014e530: d6a8 5f61 3f30 1fbc 97fe 0630 25ea 7ef8  .._a?0.....0%.~.
+0014e540: 559e cd1e e0f9 31d1 a3f4 1b33 15f5 d0a5  U.....1....3....
+0014e550: 1ede 27ed 9577 0a46 7d85 f7a3 3a61 c1ab  ..'..w.F}...:a..
+0014e560: 543c f498 71c5 ea77 e84b bc4f 96b0 c846  T<..q..w.K.O...F
+0014e570: 0889 787a 0baf 9e17 b991 359b dd51 b3b9  ..xz......5..Q..
+0014e580: ed9a 2d5d c162 6909 b90f 5933 a13e 6d84  ..-].bi...Y3.>m.
+0014e590: bd75 c093 5fc3 a2ae e0d8 0729 ec1b 5038  .u.._......)..P8
+0014e5a0: 4684 ec7d 2cf2 bda3 562f 63a9 f41b 2cf2  F..},...V/c...,.
+0014e5b0: 7f89 ceb5 12ed cb58 cc2a aefb e13a 3070  .......X.*...:0p
+0014e5c0: 1bde b7cf 9a83 c5bd dea7 ff03            ............
+```
+
+# Lengths
+
+`us`: ``
+`eu`: `1328896`
+`debug`: `1369548`
