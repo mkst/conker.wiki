@@ -3,7 +3,6 @@ Some milestones I'd like to see checked off
 # General
 - [x] Determine chunk0 (ro)data offsets
 - [ ] Understand all areas of the ROM
-- [ ] Create splat configuration for EU ROM
 - [ ] Determine libultra version (2.0G?)
 - [ ] Identify all libultra functions (i.e. symbol_addrs)
 - [ ] Determine a way to track progress!
@@ -11,6 +10,12 @@ Some milestones I'd like to see checked off
 - [ ] Find gzip library that can run inside Python (not [gzip](https://docs.python.org/3/library/gzip.html)/[deflate](https://pypi.org/project/deflate/)/[zlib](https://docs.python.org/3/library/zlib.html)!)
 - [x] Determine why there is a 1-byte difference when compressing `.text` section.
 - [ ] Understand all fields in `game_object` struct (`struct127`)
+
+# ROMS
+- [ ] Complete splate configuration for US ROM 
+- [ ] Complete splat configuration for EU ROM
+- [ ] Complete splat configuration for DEBUG ROM
+- [ ] Complete splat configuration for ECTS ROM
 
 # Building
 - [x] Generate offset tables for chunk0; will allow building of a non-matching ROM that should still work correctly
