@@ -1,22 +1,22 @@
-Comparision of ROM assets between versions
+Comparison of ROM assets between versions
 
 ## Compressed sections
 
 | name         | `us` size | `eu` size | `us` matches `eu`| `debug` size | `debug` matches `us` |
 |:------------:|:---------:|:---------:|:----------------:|:------------:|:--------------------:|
-| compressed00 | 1637041   | 1637041   | 🟢              |               |                      |
-| compressed01 | 1410      | 1410      | 🟢              |               |                      |
-| compressed02 | 578244    | 578244    | 🟢              |               |                      |
-| compressed03 | 363106    | 363106    | 🟢              |               |                      |
-| compressed04 | 1382341   | 1383778   | 🔴              |               |                      |
-| compressed05 | 2625118   | 2625118   | 🟢              |               |                      |
-| compressed06 | 2897812   | 2897812   | 🟢              |               |                      |
-| compressed07 | 🇳🇦        | 🇳🇦        | 🇳🇦              |               |                      |
-| compressed08 | 🇳🇦        | 🇳🇦        | 🇳🇦              |               |                      |
+| compressed00 | 1637041   | 1637041   | 🟢              | 1648654       | 🔴                  |
+| compressed01 | 1410      | 1410      | 🟢              | 252360        | 🔴                  |
+| compressed02 | 578244    | 578244    | 🟢              | 315614        | 🔴                  |
+| compressed03 | 363106    | 363106    | 🟢              | 370480        | 🔴                  |
+| compressed04 | 1382341   | 1383778   | 🔴              | 1398589       | 🔴                  |
+| compressed05 | 2625118   | 2625118   | 🟢              | 638957        | 🔴                  |
+| compressed06 | 2897812   | 2897812   | 🟢              | 1306875       | 🔴                  |
+| compressed07 | 🇳🇦        | 🇳🇦        | 🇳🇦               | 691096        | 🔴                  |
+| compressed08 | 🇳🇦        | 🇳🇦        | 🇳🇦               | 2914712       | 🔴                  |
 
 ## Assets
 
-| Asset    | `us` Size | `eu` Size | `us` matches `eu`? | `debug` Size | `debug` matches `us`? |
+| name     | `us` size | `eu` size | `us` matches `eu`? | `debug` size | `debug` matches `us`? |
 |:--------:|----------:|----------:|:------------------:|:------------:|:---------------------:|
 | assets00 | 274136    | 274136    | 🟢                | 286312       | 🔴                 |
 | assets01 | 774792    | 774768    | 🔴                | 785064       | 🔴                 |
@@ -49,5 +49,5 @@ Comparision of ROM assets between versions
 | assets1C | 3160      | 3160      | 🟢                | 5336         | 🔴                 |
 
 **Notes:**
-- assets18/assets19 are swapped in the `debug` ROM, `assets18` matches across `us`, `eu` and `ects` ROMS.
-- assets1B/assets1C are swapped in the `debug` ROM, `assets1B` matches across `us`, `eu` and `ects` ROMS.
+- assets18/assets19 are swapped in the `debug` ROM, `assets18` matches across `us`, `eu` and `debug` ROMS.
+- assets1B/assets1C are swapped in the `debug` ROM, `assets1B` matches across `us`, `eu` and `debug` ROMS.
