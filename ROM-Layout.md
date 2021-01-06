@@ -127,6 +127,19 @@ python3 tools/extract_compressed.py config/assets06.yaml rzip/assets06/assets06.
 
 Chapters Loader
 
+Contains some compressed files:
+```
+0x48 268435456 16
+0x80 268435456 16
+0xe0 268435456 16
+0x148 268435456 16
+0x1a8 268435456 16
+0x1f0 268435456 16
+0x258 268435456 16
+0x298 268435456 16
+0x310 268435456 144
+```
+
 ### assets09
 
 Weapons, objects from idle animations, misc.
@@ -170,6 +183,20 @@ Playable Character Voice List Slots
 ### assets13
 
 Conker's Models Structure?
+
+Contains a handful of compressed files.
+```
+24 0 0
+2264 0 0
+3072 0 128
+56 268435456 16
+368 268435456 16
+680 268435456 16
+992 268435456 16
+1304 268435456 16
+1616 268435456 16
+1928 268435456 144
+```
 
 ### assets14
 
