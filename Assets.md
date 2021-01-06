@@ -1,5 +1,20 @@
 Comparison of compressed asset sizes/checksum between Conker ROMs
 
+## Compressed sections
+
+| name         | `us` size | `eu` size | `debug` size | `us` sha1                                | `eu` sha                                | `debug` sha1 | match |
+|:------------:|:---------:|:---------:|:------------:|:------------------------------------------:|:-------------------------------------------|-|----|
+| compressed00 | 1637040   | 1637040   |              | `57d956e4431eadd2a416ced3de512e2f76dc3bba` | `57d956e4431eadd2a416ced3de512e2f76dc3bba` | | 🟢 |
+| compressed01 | 1409      | 1409      |              | `85456c04d6bfd04e70676f2be8e06bbca5c4a912` | `85456c04d6bfd04e70676f2be8e06bbca5c4a912` | | 🟢 |
+| compressed02 | 578242    | 578242    |              | `5ad221b3208bd5c26da882cf0cfdc36fc83ac305` | `5ad221b3208bd5c26da882cf0cfdc36fc83ac305` | | 🟢 |
+| compressed03 | 363105    | 363105    |              | `f6c0b8f7e050e1a8ddafc18be026af2652dd76aa` | `f6c0b8f7e050e1a8ddafc18be026af2652dd76aa` | | 🟢 |
+| compressed04 | 1382340   | 1383777   |              | `6a53591bbe093e40857cd8cb09462459488c31d8` | `f3de3e496f8e80caaec01dd00725ddae60e45c96` | | 🔴 |
+| compressed05 | 2625117   | 2625117   |              | `0c860bea34e49bbbfa6df72d943a377e1389506c` | `0c860bea34e49bbbfa6df72d943a377e1389506c` | | 🟢 |
+| compressed06 | 2897811   | 2897811   |              | `712a408a92b25b7f18ac59e044271be2e58f02e3` | `712a408a92b25b7f18ac59e044271be2e58f02e3` | | 🟢 |
+| compressed07 | -         | -         |              |                                            |                                            | | |
+| compressed08 | -         | -         |              |                                            |                                            | | |
+
+## Assets
 
 | Asset    | `us` Size | `us` SHA1                                  | `eu` Size | Matches `us`?      | `debug` Size | Matches `us`?      |
 |:--------:|----------:|:------------------------------------------:|----------:|:------------------:|:------------:|:------------------:|
