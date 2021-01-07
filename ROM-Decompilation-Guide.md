@@ -17,11 +17,11 @@ There are two high-level categories, **code** and **assets**:
 
 As part of the decompilation process, the various sections of the ROM that contain these different formats needs to be identified and likely handled differently.
 
-Decompilation projects may have different goals from trying to understand a little more about the ROM, to having the complete source code, assets and all.
+Decompilation projects may have different goals, from trying to understand a little more about the ROM, to having the complete source code, assets and all.
 
 ## Code
 
-The "code" section is made up of MIPS machine code - i.e. the result of taking some source code and compiling it for the N64's CPU. The process for turning this machine code usually has two steps:
+The "code" section is made up of MIPS machine code - i.e. the result of taking source code (asm, c or c++) and compiling it for the N64's CPU. The process for decompiling (reversing) this machine code usually has two steps:
 
 1. Converting the machine code into more human-readable assembly language
 2. Taking this assembly and writing C code that, when compiled, matches the assembly 1:1.
@@ -41,10 +41,10 @@ At a high level the following need to be determined in order to get code that ma
 
 The code section of the ROM includes two types of variable data:
 
-- [bss](https://en.wikipedia.org/wiki/.bss); variables used during the running of the game will be assigned a temporary (empty) area at compile time.
+- [bss](https://en.wikipedia.org/wiki/.bss); variables used during the running of the game that are *not* constants; they take up no space in the ROM.
 - (ro)[data](https://en.wikipedia.org/wiki/Data_segment); constant variables, i.e. setting a variable `const f32 PI = 3.14159265;` will create a 4 byte section hardcoded with the value `0x40490FDB`.
 
-As you start to decompile functions you will start to build a list of `unknown_syms` and all variables will simply be `extern`'d; as the project matures you will be determine where variables are assigned.
+As you start to decompile functions you will start to build a list of `unknown_syms` and all variables will simply be `extern`'d; as the project matures you will be determine where variables are assigned - this is known as 'placing' the variables.
 
 ## Assets
 
@@ -52,7 +52,7 @@ There are many different formats used in N64 games. Some of them are well docume
 
 ### Compression
 
-There are a number of compression types used to reduce the overall ROM size (a smaller cartridge is cheaper), and there are open sourced libraries available to both compress and decompress them.
+There are a number of compression types used to reduce the overall ROM size (a smaller cartridge is cheaper to make == more profit), and there are open sourced libraries available to both compress and decompress them.
 
  - [LZ77](https://en.wikipedia.org/wiki/LZ77_and_LZ78) variants
  - [DEFLATE](https://en.wikipedia.org/wiki/DEFLATE) variants
@@ -97,8 +97,6 @@ options:
   - "-Iinclude"
   - "-Iinclude/2.0L"
   - "-D_LANGUAGE_C"
-  modes:
-  - all
 segments:
   - name:  header
     type:  header
@@ -133,14 +131,14 @@ python3 tools/asm-differ/diff.py -mwo func_00001234
 
 ## asm-processor
 
-As your project progresses you will want find that you are able to generate matching decompilations for certain files in a given file, but not all (yet!). [asm-processor](https://github.com/simonlindholm/asm-processor) allows you to include assembly files one-by-one, so you can work on each function individually until you have successfully decompiled the entire file.
+As your project progresses you will want find that you are able to generate matching decompilation for certain functions within a given file, but not all (yet!). [asm-processor](https://github.com/simonlindholm/asm-processor) allows you to include assembly files one-by-one, so you can work on each function individually until you have successfully decompiled the entire file.
 
 
 # Notes from Conker Decompilation
 
 This section is very bare and basic, I made a few notes, they are pasted verbatim below. I will update this page to flesh it out.
 
-## init
+## Initialisation of git repo
 ```
 mkdir ~/conker
 cd ~/conker
@@ -151,7 +149,7 @@ git init
 
 Download:
 ```sh
-mkdir tools
+mkdir tools && cd tools
 git submodule add https://github.com/ethteck/n64splat tools/n64splat
 ```
 Create dummy Makefile
@@ -162,7 +160,7 @@ Install pre-requisites (note: needs Python 3.7+)
 
 ```sh
 sudo apt-get install python3-pip
-pip3 install capstone pycparser #
+pip3 install capstone pycparser # see Dockerfile for
 ```
 Create example config
 ```
@@ -175,8 +173,6 @@ Edit the file, add option:
 options:
   - "find-file-boundaries"
 ```
-
-
 
 ## get vram offset
 
