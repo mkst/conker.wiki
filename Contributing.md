@@ -6,3 +6,4 @@ There are many different ways that you can help contribute to the project, below
  - Extract background music format, document, create tooling to reassemble etc
  - Documenting interesting functionality
  - Beefing up this wiki
+ - Working to complete one of the [Milestones](https://github.com/mkst/conker/wiki/Milestones)
