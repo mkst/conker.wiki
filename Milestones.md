@@ -12,7 +12,7 @@ Some milestones I'd like to see checked off
 - [ ] Understand all fields in `game_object` struct (`struct127`)
 
 # ROMS
-- [ ] Complete splate configuration for US ROM 
+- [ ] Complete splat configuration for US ROM 
 - [ ] Complete splat configuration for EU ROM
 - [ ] Complete splat configuration for DEBUG ROM
 - [ ] Complete splat configuration for ECTS ROM
