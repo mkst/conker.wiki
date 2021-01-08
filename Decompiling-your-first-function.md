@@ -12,7 +12,7 @@ The general steps are as follows, and these will make up headings for the rest o
 1. Identify a **file** you wish to work on
 2. Identify a **function** within the file to start with (either the first one, or the smallest is a good place to begin)
 3. Update `n64splat` configuration and re-extract if required (if the file does not exist in `src/`)
-4. Run `mips2c` locally (or [online](https://simonsoftware.se/other/mips_to_c.py) to generate some `c` code
+4. Run `mips2c` locally (or [online](https://simonsoftware.se/other/mips_to_c.py)) to generate some `c` code
 5. Replace the `GLOBAL_ASM("asm/nonmatching/code_123/func_1234")` with the `c` code
 6. Run `asm-differ` to check for differences
 7. Modify C code until it matches
@@ -25,7 +25,7 @@ There are two scenarios:
 - You are working on a function in existing C file
 - You are working on a function in a file that does not have a C file associated with it
 
-For this example, let's assume we want to work on a file that is yet to be migrated to C  - `asm\code_40D90.s`
+For this example, let's assume we want to work on a file that is yet to be migrated to C  - `asm/code_40D90.s`
 
 ## Identify a function within the file to start with
 
@@ -34,7 +34,7 @@ There are three scenarios:
 - You are looking at a `#pragma GLOBAL_ASM(...` line
 - You are looking at a partially-decompiled function
 
-For this example, we are looking at `asm\code_40D90.s`, and we will work with the first function `func_15040D90` which looks like this:
+For this example, we are looking at `asm/code_40D90.s`, and we will work with the first function `func_15040D90` which looks like this:
 
 ```
 glabel func_15040D90
@@ -105,6 +105,9 @@ If we take a look at that file, we can see that it has a number of `GLOBAL_ASM` 
 
 #pragma GLOBAL_ASM("asm/nonmatchings/code_40D90/func_1504129C.s")
 ```
+
+**NOTE:**
+All functions in the original assembly file `asm/code_40D90.s` are now split out into `asm/nonmatchings/code_40D90/`!
 
 We should run `make` here to confirm that we can still build a matching ROM
 
