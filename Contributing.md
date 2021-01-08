@@ -1,6 +1,9 @@
-There are many different ways that you can help contribute to the project, below is a non-exhaustive list
+There are many different ways that you can help contribute to the project.
 
- - Converting asm into matching C
+If you want to get involved in the decompilation effort, take a look at the [Quickstart](https://github.com/mkst/conker/wiki/Quickstart) and [Decompiling your first function](https://github.com/mkst/conker/wiki/Decompiling-your-first-function) sections.
+
+Otherwise, below is a non-exhaustive list of other ways to help out:
+
  - Documenting contents of asset sections; trying to figure out data structures etc
  - Filling in the gaps in .data sections
  - Extract background music format, document, create tooling to reassemble etc
