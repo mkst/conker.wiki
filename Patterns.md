@@ -237,3 +237,12 @@ becomes
         D_800DF7C8[i] = 0;
     }
 ```
+
+### temp_f6 + 4294967296.0f;
+
+```c
+    if ((s32) temp_t8 < 0) {
+        phi_f6 = temp_f6 + 4294967296.0f;
+    }
+```
+just remove these statements
