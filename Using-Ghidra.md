@@ -4,13 +4,17 @@ Ghidra gets a lot of flak in N64 Decomp circles; it was not designed to create m
 
 Install the [N64 ROM Loader](https://github.com/zeroKilo/N64LoaderWV) Extension (File -> Install Extension...)
 
-In order to reverse engineer `chunk0` code, you want to load in the extracted code:
+In order to reverse engineer `game` code, you want to load in the extracted code:
 
 ```sh
 make decompress
 cd game/rzip/code
 cat 0*.bin > game.decompressed.bin
 ```
+
+N64 ROMs are loaded in with `MIPS:BE:64:64-32addr:default`, when loading in this file pick the following language: `MIPS | 64-32addr | 32 | big | o32`
+
+
 
 
 
