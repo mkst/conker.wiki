@@ -59,17 +59,17 @@ You can then simply run `make` to compile the ROM; a successful build will creat
 make
 ```
 
-## "Chunk0" aka Game logic
+## Game logic
 
-If you wish to modify the core game logic (and/or work on the decompilation effort) you can extract this section via `make decompress` recipe:
+If you wish to modify the core game logic (and/or work on the decompilation effort) you can extract this section via `make extract` recipe inside the `conker/` directory:
+
+Navigate inside `conker/`:
 
 ```sh
-make decompress
+cd conker/
 ```
 
-**NOTE:** This will extract that code into the `chunk0/` directory, you will need to `cd chunk0/` and run the next commands to extract and build this code.
-
-Extract the (assembly) code out of the `game.bin` file:
+Extract the (assembly) code out of the `game.VERSION.bin` file:
 
 ```sh
 make extract
@@ -78,10 +78,10 @@ make extract
 Compile it:
 
 ```sh
-make
+make --jobs # run as many concurrent jobs as possible
 ```
 
-Replace the extracted `game.bin` with the newly compiled section:
+Replace the extracted `game.VERSION.bin` with the newly compiled section:
 ```sh
 make replace
 ```
