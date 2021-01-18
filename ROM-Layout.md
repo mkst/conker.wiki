@@ -74,6 +74,8 @@ After the 7 compressed chunks is an offsets table that gives the starts of 20 (0
 
 3D Character etc. Animation Skeletons 
 
+`0000.bin` appears to contain 1500+ (file?) offsets followed by some unknown data.
+
 ### assets03
 
 3D Objects misc. In-game chocolate piece health model etc.
