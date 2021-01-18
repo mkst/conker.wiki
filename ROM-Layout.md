@@ -50,39 +50,13 @@ TODO: investigate ECTS/debug build to see whether we can easily re-enable debugg
 
 The rest of the ROM contains a mixture of compressed and uncompressed sections. 
 
-## compressedXX
+## compressed
 
-Immediately after the last code section are 7 compressed chunks. These differ from the later chunks as they do not appear to have a corresponding section in the ROM that gives their offsets.
+Immediately after the last code section is a compressed chunk. This differs from the later chunks as it do not appear to have a corresponding section in the ROM that gives the individual file offsets.
 
 These sections can be decompressed with the `extract_compressed.py` script and corresponding config yaml. See the [README](https://github.com/mkst/conker/blob/master/config/README.md) for more information.
 
-### compressed00
-
-Contains 1011 files.
-
-### compressed01
-
-Contains 2 files.
-
-### compressed02
-
-Contains 436 files.
-
-### compressed03
-
-Contains 255 files.
-
-### compressed04
-
-Contains 933 files.
-
-### compressed05
-
-Contains 1945 files.
-
-### compressed06
-
-Contains 3169 files.
+Contains 7760 files in `us` version, 7762 in `eu`, 7808 in `debug` and 8427 in `ects`.
 
 ## assetsXX
 
