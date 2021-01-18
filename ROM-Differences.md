@@ -1,4 +1,11 @@
-Comparison of ROM assets between versions
+There are 4 Conker ROMs in the wild, in reverse order of build date:
+
+- `eu`; Jan 31 2001 13:29:42
+- `us`; Dec 19 2000 09:57:42
+- `debug`; Oct 25 2000 22:45:59
+- `ects`; Aug 25 2000 15:45:59
+
+The `eu`, `us` and `debug` versions are similar in terms of ROM layout - with game code being compressed. The game code is not compressed in the `ects` ROM.
 
 ## Compressed section
 
