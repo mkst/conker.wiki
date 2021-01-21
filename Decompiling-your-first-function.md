@@ -470,3 +470,23 @@ build/chunk0.bin: OK
 ```
 
 And you can move on to the next function (and/or raise a PR to commit your changes to the repo!)
+
+
+# Appendix
+
+## Using context file
+
+`mips2c` supports a 'context' file which is used to aid with naming of struct elements and other helpful things. As we move to naming structs (e.g. "unk120" becomes "is_on_fire"), we will want to use context files to fill this names in for us as part of the assembly->c translation.
+
+Steps are pretty straightforward:
+
+Generate `ctx.c`
+```sh
+python3 tools/ctx.py src/game_131F30.c
+```
+
+Run mips2c using context file:
+
+```sh
+python3 ../tools/mips_to_c/mips_to_c.py --context ctx.c asm/nonmatchings/game_131F30/func_15104FF8.s
+```
