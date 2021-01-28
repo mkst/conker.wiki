@@ -2,7 +2,7 @@ As with every page in the wiki, this is a work-in-progress and will be updated a
 
 # Header
 
-The header is pretty straightforward. The one thing of interest is the suggestion that this uses `libultra 2.0G` (Revision: 0x14 => 20, 0x47-> "G").
+The header is pretty straightforward. The one thing of interest is the suggestion that this uses `libultra 2.0G` (Revision: 0x14 => 20, 0x47-> "G"), but there is newer code than G (i.e. the libnaudio), so presumably this is wrong!
 ```s
 .section .header, "a"
 
@@ -28,9 +28,9 @@ TBD; has not yet been looked at.
 # Code
 
 Three sections of code have been discovered so far:
- - 0x00001000 to 0x000290D0; appears to be initialisation code and libultra
- - 0x00042C50 to 0x00186b50; aka "chunk0", compressed with gzip, appears to be the game code
- - 0x0019EA88 to 0x001A2190; tbd but includes some libultra code
+ - 0x00001000 to 0x000290D0; initialisation code and (some) libultra
+ - 0x00042C50 to 0x00186b50; game code (and some libultra) compressed with gzip
+ - 0x0019EA88 to 0x001A2190; debugger (and some libultra code)
 
 ## 0x1000000
 
@@ -38,7 +38,7 @@ The first section of the game is TLB'd to 0x10000000.
 
 ## 0x1500000
 
-The compressed section, "chunk0" is TLB'd to 0x15000000
+The compressed section is TLB'd to 0x15000000. Compressed pages appear to be paged into 0x80033330 and decompressed.
 
 ## 0x1600000
 
@@ -60,7 +60,7 @@ Contains 7760 files in `us` version, 7762 in `eu`, 7808 in `debug` and 8427 in `
 
 ## assetsXX
 
-After the 7 compressed chunks is an offsets table that gives the starts of 20 (0x00 thru 0x1C) additional compressed sections. Each of these compressed sections contains a header with the offsets of the compressed sections within it.
+After the larged compressed chunk is an offsets table that gives the starts of 20 (0x00 thru 0x1C) additional compressed sections. Each of these compressed sections contains a header with the offsets of the compressed sections within it.
 
 ### assets00
 
