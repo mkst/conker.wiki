@@ -45,6 +45,12 @@ docker build . -t conker
 
 Or you can use the pre-built image `markstreet/conker:latest`
 
+After cloning the repo, simply spin up the image, mounting the conker directory as `/conker`:
+
+```sh
+docker run --rm -ti -v $(pwd)/conker:/conker markstreet/conker:latest
+```
+
 # Building the ROM
 
 First we need to extract the code and assets from the ROM, this is done via the `make extract` recipe:
@@ -61,7 +67,7 @@ make
 
 ## Game logic
 
-If you wish to modify the core game logic (and/or work on the decompilation effort) you can extract this section via `make extract` recipe inside the `conker/` directory:
+If you wish to modify the code (and/or work on the decompilation effort) you can extract this section via `make extract` recipe inside the `conker/` directory:
 
 Navigate inside `conker/`:
 
