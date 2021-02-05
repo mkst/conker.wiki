@@ -29,7 +29,7 @@ Rodata
 
 ## gedecompress
 
-[gedecompress](https://github.com/jombo23/N64-Tools/tree/master/GEDecompressor) is a tool can extract a bunch of stuff from the rom. I've started translating the bits we need for Conker into Python. I can extract a handful of files.
+[gedecompress](https://github.com/jombo23/N64-Tools/tree/master/GEDecompressor) is a tool can extract a bunch of stuff from the rom. This tool is no longer required, n64splat + python scripts can extract all compressed assets from all 4 ROMs.
 
 # Function names
 
