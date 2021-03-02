@@ -438,6 +438,7 @@ TARGET                                              CURRENT                     
 3f28:    sh      t0,0x2f8(v0)                       3f28:    sh      t0,0x2f8(v0)
 3f2c:    jr      ra                                 3f2c:    jr      ra
 3f30:    nop                                        3f30:    nop
+```
 
 We can tidy up the function a little and still have it match:
 
