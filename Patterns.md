@@ -246,3 +246,14 @@ becomes
     }
 ```
 just remove these statements
+
+### 2D arrays
+
+```c
+temp_v0 = (arg8 * 0x348) + (arg7 * 0x54) + 0x803F6720;
+```
+becomes
+```c
+struct048 *temp_v0 = &D_803F6720[arg8][arg7];
+```
+where struct048 is size 0x54 and `D_803F6720` is defined as `extern struct048 D_803F6720[][10]`
