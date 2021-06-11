@@ -1,5 +1,7 @@
 # Introduction
 
+> Please note that this is a (very) work-in-progress document; it is incomplete - feel free to help me improve it!
+
 An N64 ROM is a chunk of data containing everything that makes up the particular game. 
 
 There are two high-level categories, **code** and **assets**:
@@ -26,7 +28,7 @@ The "code" section is made up of MIPS machine code - i.e. the result of taking s
 1. Converting the machine code into more human-readable assembly language
 2. Taking this assembly and writing C code that, when compiled, matches the assembly 1:1.
 
-Converting the machine code into assembly is straightforward using tools like [n64splat](https://github.com/ethteck/n64splat), you simply tell it the start and end of each code section and it does the rest.
+Converting the machine code into assembly is straightforward using tools like [(n64)splat](https://github.com/ethteck/splat), you simply tell it the start and end of each code section and it does the rest.
 
 Re-writing the assembly in (matching) C is a **significantly** more difficult and time-consuming process.
 
@@ -34,7 +36,7 @@ At a high level the following need to be determined in order to get code that ma
 
 1. Compiler used (IDO? gcc? other?)
 2. Version of compiler user (IDO 5.3? 7.1? etc)
-3. Compiler optimisations used (`-O2`? `-O3`? `-g`?); can differ on a per-file basis
+3. Compiler optimisations used (`-O2`? `-O3`? `-g`? `-O2 -g3`?); can differ on a per-file basis
 4. Compiler flags used (mips version 1, 2 or 3? loop unrolling?)
 
 ### Variables
@@ -56,6 +58,7 @@ There are a number of compression types used to reduce the overall ROM size (a s
 
  - [LZ77](https://en.wikipedia.org/wiki/LZ77_and_LZ78) variants
  - [DEFLATE](https://en.wikipedia.org/wiki/DEFLATE) variants
+ - [RNC ProPack](https://wiki.multimedia.cx/index.php/RNC_ProPack)
 
 ### Textures
 
@@ -83,15 +86,16 @@ M64/Midi
 
 This section describes the tooling used within the Conker project.
 
-## n64splat
+## (n64)splat
 
-At a high level, n64splat splits up an input file into smaller segments based on a configuration file you feed to it. Out of the box a few types are supported, and n64splat is extendible so you can define new types with custom behaviours to meet your needs.
+At a high level, splat splits up an input file into smaller segments based on a configuration file you feed to it. Out of the box a decent number of types are supported, and splat is extensible so you can define new types with custom behaviours to meet your needs.
 
 ### Sample n64splat configuration file
 
 ```yaml
-basename: conker
 options:
+  basename: conker
+  target_path: baserom.us.z64
   compiler: IDO
   cpp_args:
   - "-Iinclude"
@@ -107,7 +111,7 @@ segments:
   - type:  code
     start: 0x00001000
     vram:  0x80001000
-    files:
+    subsegments:
     - [0x1000, "asm"]
   - [0x20000, "bin"] ### just try to analyse a small chunk to begin with - until you determine where the code ends
   - [0x04000000]
@@ -129,6 +133,26 @@ python3 tools/mips_to_c/mips_to_c.py asm/1234.s
 python3 tools/asm-differ/diff.py -mwo func_00001234
 ```
 
+You will need to take a copy of your `build` directory from an `OK!` compile, and copy it into a directory named `expected`, e.g.
+```sh
+mkdir -p expected
+cp -r build expected/
+```
+
+You will also need to create a file named `diff_settings.py` in the base of your repository, it should look something like this:
+```py
+import os
+
+def apply(config, args):
+    basename = 'conker' # change this to match your basename
+    version = 'us'      # remove references to "{version}." if you are not working on different versions
+
+    config['baseimg'] = f'baserom.{version}.z64'
+    config['myimg'] = f'build/{basename}.{version}.z64'
+    config['mapfile'] = f'build/{basename}.{version}.map'
+    config['source_directories'] = ['src', 'include']
+```
+
 ## asm-processor
 
 As your project progresses you will want find that you are able to generate matching decompilation for certain functions within a given file, but not all (yet!). [asm-processor](https://github.com/simonlindholm/asm-processor) allows you to include assembly files one-by-one, so you can work on each function individually until you have successfully decompiled the entire file.
@@ -145,7 +169,7 @@ cd ~/conker
 git init
 ```
 
-## Using n64splat
+## Using splat
 
 Download:
 ```sh
@@ -171,7 +195,7 @@ Edit the file, add option:
 
 ```yaml
 options:
-  - "find-file-boundaries"
+  - find_file_boundaries: yes
 ```
 
 ## get vram offset
@@ -199,7 +223,6 @@ Take the following from an existing project; recomp builds are recommended over 
 ## Makefile
 
 Add `-I include` to `AS_FLAGS` and take `include/macros.inc` from sm64 decomp copy in as `macro.inc`
-
 
 ## First function
 
