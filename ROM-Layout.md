@@ -126,6 +126,16 @@ Part of the data is static displaylist:
     gsDPPipeSync(),
     gsDPSetTextureImage(G_IM_FMT_CI, G_IM_SIZ_16b, 1, 0x000000BB),
     // ...
+    gsDPSetTextureImage(G_IM_FMT_RGBA, G_IM_SIZ_16b, 1, 0x008000BB),
+    gsDPSetTile(G_IM_FMT_IA, G_IM_SIZ_4b, 0, 0x0100, 6, 0, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMASK, G_TX_NOLOD, G_TX_NOMIRROR | G_TX_WRAP, G_TX_NOMASK, G_TX_NOLOD),
+    gsDPLoadSync(),
+    gsDPLoadTLUTCmd(6, 15),
+    gsDPSetCombineLERP(TEXEL0, ENVIRONMENT, SHADE, PRIMITIVE, TEXEL0, 0, SHADE, 0, 0, 0, 0, COMBINED, COMBINED, 0, ENVIRONMENT, 0),
+    gsSPDisplayList(0x08000040),
+    gsSPClearGeometryMode(G_CULL_FRONT | G_FOG | G_TEXTURE_GEN),
+    gsSPSetGeometryMode(G_CULL_BACK),
+    sSPVertex(0x01000000, 16, 0),
+    // ...
     gsSPEndDisplayList(),
 }
 ```
