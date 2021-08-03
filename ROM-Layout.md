@@ -119,6 +119,18 @@ This file is `472` bytes long. In the 'header' of the file are two numbers, 0x00
 000001d0: df00 0000 0000 0000
 ```
 
+Part of the data is static displaylist:
+
+```c
+{
+    gsDPPipeSync(),
+    gsDPSetTextureImage(G_IM_FMT_CI, G_IM_SIZ_16b, 1, 0x000000BB),
+    // ...
+    gsSPEndDisplayList(),
+}
+```
+
+
 ### assets04
 
 Level Map/Cutscene Assets
